@@ -1,0 +1,50 @@
+<div class="app-shell">
+  <header class="site-header">
+    <div class="topbar frame-card">
+      <a class="brand" routerLink="/">
+        <img class="brand-logo" src="/logo-ssau.png" alt="Самарский университет" />
+        <div class="brand-copy">
+          <strong>CourseLab</strong>
+          <small>цифровая платформа обучения</small>
+        </div>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Основная навигация">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Главная</a>
+        <a routerLink="/courses" routerLinkActive="active">Курсы</a>
+        @if (isAdmin()) {
+          <a routerLink="/admin" routerLinkActive="active">Админ</a>
+        }
+        <a [routerLink]="profileRoute()" routerLinkActive="active">Профиль</a>
+      </nav>
+
+      <form class="header-search" (ngSubmit)="submitSearch()">
+        <input
+          type="text"
+          name="globalSearch"
+          [(ngModel)]="searchTerm"
+          placeholder="Поиск по курсам"
+          aria-label="Поиск по курсам"
+        />
+        <button class="search-button" type="submit">Найти</button>
+      </form>
+
+      <div class="topbar-actions">
+        @if (authService.currentUser(); as user) {
+          <div class="user-chip">
+            <strong>{{ user.fullName }}</strong>
+            <small>{{ authService.roleLabel(user.role) }}</small>
+          </div>
+        }
+
+        <button class="primary-button" type="button" (click)="handleAuthButton()">
+          {{ authButtonLabel() }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <router-outlet />
+  </main>
+</div>
